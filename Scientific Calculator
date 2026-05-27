@@ -1,0 +1,324 @@
+
+
+import math
+
+class ScientificCalculator:
+    """Full-featured scientific calculator."""
+
+    
+    PI = math.pi          # 3.14159265358979…
+    E  = math.e           # 2.71828182845904…
+
+    def add(self, a: float, b: float) -> float:
+        return a + b
+
+    def subtract(self, a: float, b: float) -> float:
+        return a - b
+
+    def multiply(self, a: float, b: float) -> float:
+        return a * b
+
+    def divide(self, a: float, b: float) -> float:
+        if b == 0:
+            raise ZeroDivisionError("Division by zero is undefined.")
+        return a / b
+
+    def modulo(self, a: float, b: float) -> float:
+        if b == 0:
+            raise ZeroDivisionError("Modulo by zero is undefined.")
+        return a % b
+
+    def deg_to_rad(self, degrees: float) -> float:
+        return math.radians(degrees)
+
+    def rad_to_deg(self, radians: float) -> float:
+        return math.degrees(radians)
+
+    def sin(self, x: float) -> float:
+        return math.sin(x)
+
+    def cos(self, x: float) -> float:
+        return math.cos(x)
+
+    def tan(self, x: float) -> float:
+        if math.isclose(math.cos(x), 0.0, abs_tol=1e-12):
+            raise ValueError("tan is undefined at this angle (cos = 0).")
+        return math.tan(x)
+
+    def asin(self, x: float) -> float:
+        if not -1 <= x <= 1:
+            raise ValueError("asin input must be in [-1, 1].")
+        return math.asin(x)
+
+    def acos(self, x: float) -> float:
+        if not -1 <= x <= 1:
+            raise ValueError("acos input must be in [-1, 1].")
+        return math.acos(x)
+
+    def atan(self, x: float) -> float:
+        return math.atan(x)
+
+    def atan2(self, y: float, x: float) -> float:
+        return math.atan2(y, x)
+
+    def sin_deg(self, degrees: float) -> float:
+        return self.sin(self.deg_to_rad(degrees))
+
+    def cos_deg(self, degrees: float) -> float:
+        return self.cos(self.deg_to_rad(degrees))
+
+    def tan_deg(self, degrees: float) -> float:
+        return self.tan(self.deg_to_rad(degrees))
+
+    def asin_deg(self, x: float) -> float:
+        return self.rad_to_deg(self.asin(x))
+
+    def acos_deg(self, x: float) -> float:
+        return self.rad_to_deg(self.acos(x))
+
+    def atan_deg(self, x: float) -> float:
+        return self.rad_to_deg(self.atan(x))
+
+
+    def exp(self, x: float) -> float:
+        return math.exp(x)
+
+    def log(self, x: float, base: float = math.e) -> float:
+        if x <= 0:
+            raise ValueError("Logarithm is only defined for positive numbers.")
+        if base <= 0 or base == 1:
+            raise ValueError("Base must be positive and not equal to 1.")
+        return math.log(x, base)
+
+    def log10(self, x: float) -> float:
+        return self.log(x, 10)
+
+    def log2(self, x: float) -> float:
+        return self.log(x, 2)
+
+    def ln(self, x: float) -> float:
+        return self.log(x)
+
+
+    def power(self, base: float, exp: float) -> float:
+        return math.pow(base, exp)
+
+    def sqrt(self, x: float) -> float:
+        if x < 0:
+            raise ValueError("Square root of a negative number is not real.")
+        return math.sqrt(x)
+
+    def cbrt(self, x: float) -> float:
+        return math.copysign(abs(x) ** (1 / 3), x)
+
+    def nth_root(self, x: float, n: float) -> float:
+        if n == 0:
+            raise ValueError("0th root is undefined.")
+        return math.copysign(abs(x) ** (1 / n), x)
+
+    def factorial(self, n: int) -> int:
+        if not isinstance(n, int) or n < 0:
+            raise ValueError("Factorial requires a non-negative integer.")
+        return math.factorial(n)
+
+    def permutation(self, n: int, r: int) -> int:
+        if r > n:
+            raise ValueError("r cannot be greater than n.")
+        return math.perm(n, r)
+
+    def combination(self, n: int, r: int) -> int:
+        if r > n:
+            raise ValueError("r cannot be greater than n.")
+        return math.comb(n, r)
+
+    def gcd(self, a: int, b: int) -> int:
+        return math.gcd(int(a), int(b))
+
+    def lcm(self, a: int, b: int) -> int:
+        return math.lcm(int(a), int(b))
+
+
+ 
+def interactive_cli():
+    calc = ScientificCalculator()
+
+    MENU =format(pi=ScientificCalculator.PI, e=ScientificCalculator.E)
+
+    print(MENU)
+
+    def get_float(prompt):
+        while True:
+            try:
+                return float(input(prompt))
+            except ValueError:
+                print("  ⚠  Please enter a valid number.")
+
+    def get_int(prompt):
+        while True:
+            try:
+                return int(input(prompt))
+            except ValueError:
+                print("  ⚠  Please enter a valid integer.")
+
+    while True:
+        choice = input("\nEnter option (1-19) or 'q': ").strip().lower()
+
+        if choice == 'q':
+            print("Goodbye! 👋")
+            break
+
+        try:
+            if choice == '1':
+                a, b = get_float("  a = "), get_float("  b = ")
+                print(f"  {a} + {b} = {calc.add(a, b)}")
+
+            elif choice == '2':
+                a, b = get_float("  a = "), get_float("  b = ")
+                print(f"  {a} - {b} = {calc.subtract(a, b)}")
+
+            elif choice == '3':
+                a, b = get_float("  a = "), get_float("  b = ")
+                print(f"  {a} × {b} = {calc.multiply(a, b)}")
+
+            elif choice == '4':
+                a, b = get_float("  a = "), get_float("  b = ")
+                print(f"  {a} ÷ {b} = {calc.divide(a, b)}")
+
+            elif choice == '5':
+                a, b = get_float("  a = "), get_float("  b = ")
+                print(f"  {a} mod {b} = {calc.modulo(a, b)}")
+
+            elif choice == '6':
+                x = get_float("  angle (degrees) = ")
+                print(f"  sin({x}°) = {calc.sin_deg(x):.10f}")
+
+            elif choice == '7':
+                x = get_float("  angle (degrees) = ")
+                print(f"  cos({x}°) = {calc.cos_deg(x):.10f}")
+
+            elif choice == '8':
+                x = get_float("  angle (degrees) = ")
+                print(f"  tan({x}°) = {calc.tan_deg(x):.10f}")
+
+            elif choice == '9':
+                fn = input("  Function (asin/acos/atan): ").strip().lower()
+                x  = get_float("  x = ")
+                if fn == 'asin':
+                    print(f"  asin({x}) = {calc.asin_deg(x):.6f}°")
+                elif fn == 'acos':
+                    print(f"  acos({x}) = {calc.acos_deg(x):.6f}°")
+                elif fn == 'atan':
+                    print(f"  atan({x}) = {calc.atan_deg(x):.6f}°")
+                else:
+                    print("  Unknown function.")
+
+            elif choice == '10':
+                x = get_float("  x = ")
+                print(f"  √{x} = {calc.sqrt(x)}")
+
+            elif choice == '11':
+                base = get_float("  base = ")
+                exp  = get_float("  exponent = ")
+                print(f"  {base}^{exp} = {calc.power(base, exp)}")
+
+            elif choice == '12':
+                x    = get_float("  x = ")
+                base = input("  base (press Enter for natural log): ").strip()
+                if base == '':
+                    print(f"  ln({x}) = {calc.ln(x):.10f}")
+                else:
+                    b = float(base)
+                    print(f"  log_{b}({x}) = {calc.log(x, b):.10f}")
+
+            elif choice == '13':
+                x = get_float("  x = ")
+                print(f"  e^{x} = {calc.exp(x)}")
+
+            elif choice == '14':
+                x = get_float("  x = ")
+                print(f"  log₁₀({x}) = {calc.log10(x):.10f}")
+
+            elif choice == '15':
+                d = get_float("  degrees = ")
+                print(f"  {d}° = {calc.deg_to_rad(d):.10f} rad")
+
+            elif choice == '16':
+                r = get_float("  radians = ")
+                print(f"  {r} rad = {calc.rad_to_deg(r):.6f}°")
+
+            elif choice == '17':
+                n = get_int("  n = ")
+                print(f"  {n}! = {calc.factorial(n)}")
+
+            elif choice == '18':
+                fn = input("  (c)ombination or (p)ermutation? ").strip().lower()
+                n  = get_int("  n = ")
+                r  = get_int("  r = ")
+                if fn == 'c':
+                    print(f"  C({n},{r}) = {calc.combination(n, r)}")
+                else:
+                    print(f"  P({n},{r}) = {calc.permutation(n, r)}")
+
+            elif choice == '19':
+                fn = input("  (g)cd or (l)cm? ").strip().lower()
+                a  = get_int("  a = ")
+                b  = get_int("  b = ")
+                if fn == 'g':
+                    print(f"  GCD({a},{b}) = {calc.gcd(a, b)}")
+                else:
+                    print(f"  LCM({a},{b}) = {calc.lcm(a, b)}")
+
+            else:
+                print("  ⚠  Invalid option. Choose 1-19 or 'q'.")
+
+        except (ValueError, ZeroDivisionError) as err:
+            print(f"  ⚠  Error: {err}")
+
+
+def run_tests():
+    c = ScientificCalculator()
+    errors = 0
+
+    def check(label, result, expected, tol=1e-9):
+        nonlocal errors
+        if abs(result - expected) > tol:
+            print(f"  FAIL  {label}: got {result}, expected {expected}")
+            errors += 1
+        else:
+            print(f"  PASS  {label}")
+
+    print("\n── Running self-tests ──")
+    check("add(3, 4)",            c.add(3, 4),             7)
+    check("subtract(10, 3)",      c.subtract(10, 3),       7)
+    check("multiply(6, 7)",       c.multiply(6, 7),        42)
+    check("divide(10, 4)",        c.divide(10, 4),         2.5)
+    check("sin_deg(30)",          c.sin_deg(30),           0.5)
+    check("cos_deg(60)",          c.cos_deg(60),           0.5)
+    check("tan_deg(45)",          c.tan_deg(45),           1.0)
+    check("asin_deg(0.5)",        c.asin_deg(0.5),         30.0)
+    check("sqrt(144)",            c.sqrt(144),             12.0)
+    check("power(2, 10)",         c.power(2, 10),          1024.0)
+    check("log10(1000)",          c.log10(1000),           3.0)
+    check("ln(e)",                c.ln(c.E),               1.0)
+    check("deg_to_rad(180)",      c.deg_to_rad(180),       c.PI)
+    check("rad_to_deg(pi)",       c.rad_to_deg(c.PI),      180.0)
+    check("factorial(5)",         c.factorial(5),          120)
+    check("combination(5,2)",     c.combination(5, 2),     10)
+    check("permutation(5,2)",     c.permutation(5, 2),     20)
+    check("gcd(48,18)",           c.gcd(48, 18),           6)
+    check("lcm(4,6)",             c.lcm(4, 6),             12)
+    check("cbrt(-27)",            c.cbrt(-27),             -3.0)
+
+    if errors == 0:
+        print("  All tests passed ✓\n")
+    else:
+        print(f"  {errors} test(s) failed.\n")
+
+
+if __name__ == "__main__":
+    import sys
+    if "--test" in sys.argv:
+        run_tests()
+    else:
+        run_tests()          # always run tests first
+        interactive_cli()
